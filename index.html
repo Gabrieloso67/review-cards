@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development Flashcards</title>
+    <style>
+        /* --- Reset & Base Styles --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        /* --- Animation: Page Load --- */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* --- Title Styling --- */
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            animation: fadeInDown 1.2s ease-out forwards;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        p.subtitle {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+
+        /* --- Card Grid Layout (Fijado 4x2) --- */
+        .grid-container {
+            display: grid;
+            /* CORRECCIÓN: Forzamos exactamente 4 columnas del mismo tamaño */
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 1200px;
+            padding-bottom: 4rem;
+            animation: cardEntrance 1s ease-out 0.3s both;
+        }
+
+        /* --- Card & 3D Flip Mechanics --- */
+        .card-holder {
+            background-color: transparent;
+            height: 180px;
+            perspective: 1000px; 
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-holder:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden; 
+            backface-visibility: hidden;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.2rem;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            border: 1px solid #475569;
+            color: #38bdf8;
+        }
+
+        .card-front h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #312e81, #4338ca);
+            color: #f1f5f9;
+            transform: rotateY(180deg);
+            border: 1px solid #6366f1;
+        }
+
+        .card-back p {
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Web Architecture Review</h1>
+        <p class="subtitle">Hover over a card to reveal the answer</p>
+    </header>
+
+    <main class="grid-container">
+
+        <div class="card-holder">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>HTTP</h3>
+                </div>
+                <div class="card-back">
+                    <p>Hypertext Transfer Protocol. The protocol used for transmitting web pages over the internet.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-holder">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>CSS Grid</h3>
+                </div>
+                <div class="card-back">
+                    <p>A 2-dimensional layout system for the web, allowing content alignment in rows and columns.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-holder">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>Semantic HTML</h3>
+                </div>
+                <div class="card-back">
+                    <p>Tags that introduce meaning to the web page structure rather than just presentation (e.g., &lt;article&gt;, &lt;nav&gt;).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-holder">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>API</h3>
+                </div>
+                <div class="card-back">
+                    <p>Application Programming Interface. A set of rules that allows different software applications to communicate with each other.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-holder">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>Asynchronous</h3>
+                </div>
+                <div class="card-back">
+                    <p>Code execution that allows a long-running task to start and continue in the background while other tasks run.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-holder">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>DOM</h3>
+                </div>
+                <div class="card-back">
+                    <p>Document Object Model. A programming interface for web documents that represents the page so programs can change structural features.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-holder">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>Repository</h3>
+                </div>
+                <div class="card-back">
+                    <p>A digital storage space (like on GitHub) where your project files and their entire revision history live.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-holder">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h3>Media Queries</h3>
+                </div>
+                <div class="card-back">
+                    <p>A feature of CSS that allows content rendering to adapt to different conditions, such as screen resolution or width.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>
